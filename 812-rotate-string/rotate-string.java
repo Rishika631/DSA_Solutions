@@ -41,4 +41,4 @@ class Solution {
     }
 }
 //TC->O(n2) same above logic contains uses so same TC
-//SC-> const
+//SC-> o(n) s+s
