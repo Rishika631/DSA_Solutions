@@ -12,6 +12,7 @@
 //TC->n
 //SC->const(o(1))
 
+//using recursion
 class Solution {
     public void recursivefn(int i,char[] s, int n){
         if(i>=n/2)
