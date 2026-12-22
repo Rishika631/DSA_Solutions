@@ -76,16 +76,33 @@
 //TC-O(n)
 //SC-o(1)
 
+//functionalrecursion
+// class Solution {
+//     public int countDrops(int i, int[] nums)
+//     {
+//         if(i==nums.length) return 0;// because it will start checking same pairs and we donot want to do repetetive checking and mess with drops so take 0 to ignore that result as we already checked the pair and changed drop accordingly
+//         int drop=nums[i]>nums[(i+1)%nums.length]?1:0;
+//         return drop+countDrops(i+1,nums);
+//     }
+
+//     public boolean check(int[] nums) {
+//         return countDrops(0,nums)<=1;
+//     }
+// }
+//SC-O(n)
+//TC-O(n)
+
+//paramatrized recursion
 class Solution {
-    public int countDrops(int i, int[] nums)
-    {
-        if(i==nums.length) return 0;// because it will start checking same pairs and we donot want to do repetetive checking and mess with drops so take 0 to ignore that result as we already checked the pair and changed drop accordingly
-        int drop=nums[i]>nums[(i+1)%nums.length]?1:0;
-        return drop+countDrops(i+1,nums);
+    private boolean helper(int[] nums, int i, int drops) {
+        if (drops > 1) return false;                    // too many drops, stop early
+        if (i == nums.length) return true;              // checked every pair
+        if (nums[i] > nums[(i + 1) % nums.length]) drops++;
+        return helper(nums, i + 1, drops);
     }
 
     public boolean check(int[] nums) {
-        return countDrops(0,nums)<=1;
+        return helper(nums, 0, 0);
     }
 }
 //SC-O(n)
