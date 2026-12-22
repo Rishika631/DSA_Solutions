@@ -56,23 +56,23 @@
 //TC-n^2 while and for
 //SC-n as array
 
-// class Solution {
+class Solution {
 
-//     public boolean check(int[] nums) {
+    public boolean check(int[] nums) {
 
-//         int drops=0;
+        int drops=0;
 
-//         for(int i=0;i<nums.length;i++)
-//         {
-//             if(nums[i]>nums[(i+1)%nums.length])//nums.length module so that it checks last and first elements as well when i=nums.length-1
-//             {
-//                 drops++;
-//             }
-//         }
-//         return drops<=1?true:false;// in a sorted rotated array there is only one drop for a full cyclic rotation so checking last item with first as well
+        for(int i=0;i<nums.length;i++)
+        {
+            if(nums[i]>nums[(i+1)%nums.length])//nums.length module so that it checks last and first elements as well when i=nums.length-1
+            {
+                drops++;
+            }
+        }
+        return drops<=1?true:false;// in a sorted rotated array there is only one drop for a full cyclic rotation so checking last item with first as well
 
-//     }
-// }
+    }
+}
 //TC-O(n)
 //SC-o(1)
 
@@ -93,17 +93,17 @@
 //TC-O(n)
 
 //paramatrized recursion
-class Solution {
-    private boolean helper(int[] nums, int i, int drops) {
-        if (drops > 1) return false;                    // too many drops, stop early
-        if (i == nums.length) return true;              // checked every pair
-        if (nums[i] > nums[(i + 1) % nums.length]) drops++;
-        return helper(nums, i + 1, drops);
-    }
+// class Solution {
+//     private boolean helper(int[] nums, int i, int drops) {
+//         if (drops > 1) return false;                    // too many drops, stop early
+//         if (i == nums.length) return true;              // checked every pair
+//         if (nums[i] > nums[(i + 1) % nums.length]) drops++;
+//         return helper(nums, i + 1, drops);
+//     }
 
-    public boolean check(int[] nums) {
-        return helper(nums, 0, 0);
-    }
-}
+//     public boolean check(int[] nums) {
+//         return helper(nums, 0, 0);
+//     }
+// }
 //SC-O(n)
 //TC-O(n)
